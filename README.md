@@ -110,7 +110,7 @@ src/
 
 ### 🌐 Demo
 
-[Live Demo](https://your-demo-link.vercel.app) *(Add your deployment link)*
+[Live Demo](https://goit-react-hw-05-gray-sigma.vercel.app/)
 
 ### 📄 License
 
@@ -235,7 +235,7 @@ src/
 
 ### 🌐 Demo
 
-[Canlı Demo](https://your-demo-link.vercel.app) *(Deployment linkinizi ekleyin)*
+[Canlı Demo](https://goit-react-hw-05-gray-sigma.vercel.app/)
 
 ### 📄 Lisans
 
