@@ -1,14 +1,16 @@
 // TMDB API servisi
-// Burada axios ile API isteklerini yapacaksın
+// Burada axios ile API isteklerini yapıyoruz.
 
 import axios from 'axios';
 
 // TMDB API base URL
 const BASE_URL = 'https://api.themoviedb.org/3';
 
-// API token - Kendi tokenini buraya ekleyeceksin
-// https://www.themoviedb.org/settings/api adresinden alabilirsin
-const API_TOKEN = 'BURAYA_KENDI_API_TOKEN_INI_EKLE';
+// https://www.themoviedb.org/settings/api adresinden
+const API_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiMjY2YzEwODA4M2RlYTUxYzU1ZWM0OTE4N2YzYjNlMSIsIm5iZiI6MTc2Nzg3Mjc1NS4zODgsInN1YiI6IjY5NWY5OGYzNjZiYjYyZTdlNTg2M2JkMiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.MtcySqmq7b1kEzbUAQCtDVtH7WW3oh0maPbqA3_BtGo';
+
+// Development modunda console.error göster
+const isDevelopment = import.meta.env.DEV;
 
 // Axios instance oluştur
 const api = axios.create({
@@ -20,33 +22,69 @@ const api = axios.create({
 
 // Trend filmleri getir
 export const getTrendingMovies = async () => {
-  // Burada API isteğini yapacaksın
-  // Endpoint: /trending/movie/day
+    try {
+        const response = await api.get('/trending/movie/day');
+        return response.data;
+    } catch (error) {
+        if (isDevelopment) {
+            console.error('Trend filmler alınamadı:', error);
+        }
+        throw error;
+    }
 };
 
 // Film ara
 export const searchMovies = async (query) => {
-  // Burada API isteğini yapacaksın
-  // Endpoint: /search/movie
-  // Query parametresi: query
+    try {
+        const response = await api.get('/search/movie', {
+            params: { query, language: 'en-US' },
+        });
+        return response.data;
+    } catch (error) {
+        if (isDevelopment) {
+            console.error('Film arama başarısız:', error);
+        }
+        throw error;
+    }
 };
 
 // Film detaylarını getir
 export const getMovieDetails = async (movieId) => {
-  // Burada API isteğini yapacaksın
-  // Endpoint: /movie/{movieId}
+  try {
+    const response = await api.get('/movie/' + movieId);
+    return response.data;
+  } catch (error) {
+    if (isDevelopment) {
+        console.error('Film detayları alınamadı:', error);
+    }
+    throw error;
+  }
 };
 
 // Film oyuncularını getir
 export const getMovieCast = async (movieId) => {
-  // Burada API isteğini yapacaksın
-  // Endpoint: /movie/{movieId}/credits
+  try {
+    const response = await api.get('/movie/' + movieId + '/credits');
+    return response.data;
+  } catch (error) {
+    if (isDevelopment) {
+        console.error('Film oyuncuları alınamadı:', error);
+    }
+    throw error;
+  }
 };
 
 // Film incelemelerini getir
 export const getMovieReviews = async (movieId) => {
-  // Burada API isteğini yapacaksın
-  // Endpoint: /movie/{movieId}/reviews
+  try {
+    const response = await api.get('/movie/' + movieId + '/reviews');
+    return response.data;
+  } catch (error) {
+    if (isDevelopment) {
+        console.error('Film incelemeleri alınamadı:', error);
+    }
+    throw error;
+  }
 };
 
 // Görsel URL'i oluştur
